@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 헬스 트레이너</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background-color: #f0f8ff; display: flex; justify-content: center; padding: 20px; }
+        .chat-container { width: 100%; max-width: 500px; background: white; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; }
+        .header { background-color: #4CAF50; color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 1.2rem; }
+        .chat-box { height: 400px; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .message { max-width: 80%; padding: 10px 15px; border-radius: 15px; font-size: 0.95rem; line-height: 1.4; }
+        .bot-msg { background-color: #e8f5e9; align-self: flex-start; border-bottom-left-radius: 0; }
+        .user-msg { background-color: #ffe082; align-self: flex-end; border-bottom-right-radius: 0; }
+        .input-area { display: flex; padding: 10px; background-color: #eee; }
+        input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 10px; outline: none; }
+        button { margin-left: 10px; padding: 10px 15px; background-color: #4CAF50; color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="header">💪 AI 헬스 트레이너</div>
+    <div class="chat-box" id="chat-box">
+        <div class="message bot-msg">안녕! 난 AI 헬스 트레이너야. 오늘 어떤 운동을 했는지, 혹은 건강 고민이 있는지 말해줄래?</div>
+    </div>
+    <div class="input-area">
+        <input type="text" id="user-input" placeholder="여기에 대화 입력하기..." onkeypress="if(event.key === 'Enter') sendMessage()">
+        <button onclick="sendMessage()">전송</button>
+    </div>
+</div>
+
+<script src="chat.js"></script>
+</body>
+</html>
