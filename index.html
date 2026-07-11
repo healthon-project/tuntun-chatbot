@@ -5,31 +5,147 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI 헬스 트레이너</title>
     <style>
-        body { font-family: 'Malgun Gothic', sans-serif; background-color: #f0f8ff; display: flex; justify-content: center; padding: 20px; }
-        .chat-container { width: 100%; max-width: 500px; background: white; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; }
-        .header { background-color: #4CAF50; color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 1.2rem; }
-        .chat-box { height: 400px; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-        .message { max-width: 80%; padding: 10px 15px; border-radius: 15px; font-size: 0.95rem; line-height: 1.4; }
-        .bot-msg { background-color: #e8f5e9; align-self: flex-start; border-bottom-left-radius: 0; }
-        .user-msg { background-color: #ffe082; align-self: flex-end; border-bottom-right-radius: 0; }
-        .input-area { display: flex; padding: 10px; background-color: #eee; }
-        input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 10px; outline: none; }
-        button { margin-left: 10px; padding: 10px 15px; background-color: #4CAF50; color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        /* 1. 귀엽고 재미있는 운동 이모티콘 패턴 배경 */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Malgun Gothic', sans-serif;
+            background-color: #FFF9C4; 
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='20' y='30' font-size='25'%3E💪%3C/text%3E%3Ctext x='80' y='60' font-size='25'%3E👟%3C/text%3E%3Ctext x='20' y='90' font-size='25'%3E🍎%3C/text%3E%3Ctext x='80' y='120' font-size='25'%3E⚽%3C/text%3E%3C/svg%3E");
+            animation: bgScroll 20s linear infinite; 
+        }
+
+        @keyframes bgScroll {
+            from { background-position: 0 0; }
+            to { background-position: -120px -120px; }
+        }
+
+        /* 2. 챗봇 화면 전체 네모 상자 */
+        #chat-container {
+            width: 450px;
+            background-color: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 4px solid #4CAF50; 
+        }
+
+        /* 3. 챗봇 초록색 지붕 (헤더 이름 고정) */
+        .chat-header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        /* 4. 대화가 표시되는 중간 공간 */
+        #chat-box {
+            height: 500px;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 5. 말풍선 공통 디자인 */
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            border-radius: 20px;
+            max-width: 75%;
+            line-height: 1.4;
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        /* 6. AI 트레이너 말풍선 (왼쪽) */
+        .bot-msg {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        /* 7. 학생 말풍선 (오른쪽) */
+        .user-msg {
+            background-color: #FFF9C4;
+            color: #F57F17;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        /* 8. 글자 입력창 부분 (form 태그로 엔터키 절대 보장) */
+        .input-area {
+            display: flex;
+            padding: 15px;
+            background-color: white;
+            border-top: 2px solid #E8F5E9;
+            margin: 0; 
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #A5D6A7;
+            border-radius: 20px;
+            outline: none;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        #user-input:focus {
+            border-color: #4CAF50;
+        }
+
+        button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background-color: #FF9800; 
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        
+        button:hover {
+            background-color: #F57C00;
+        }
     </style>
 </head>
 <body>
 
-<div class="chat-container">
-    <div class="header">💪 AI 헬스 트레이너</div>
-    <div class="chat-box" id="chat-box">
-        <div class="message bot-msg">안녕! 난 AI 헬스 트레이너야. 오늘 어떤 운동을 했는지, 혹은 건강 고민이 있는지 말해줄래?</div>
+    <div id="chat-container">
+        <!-- 이름 고정 완료 -->
+        <div class="chat-header">
+            💪 AI 헬스 트레이너
+        </div>
+        <div id="chat-box">
+            <div class="message bot-msg" id="msg-welcome">
+                안녕! 난 너의 맞춤형 AI 헬스 트레이너야! 💪 오늘 어떤 운동을 했어?
+            </div>
+        </div>
+        
+        <!-- div 대신 form 태그를 사용하여 엔터키 무조건 작동하게 수정 -->
+        <form class="input-area" onsubmit="event.preventDefault(); sendMessage();">
+            <input type="text" id="user-input" placeholder="여기에 할 말을 적어봐!" autocomplete="off">
+            <button type="submit">전송</button>
+        </form>
     </div>
-    <div class="input-area">
-        <input type="text" id="user-input" placeholder="여기에 대화 입력하기..." onkeypress="if(event.key === 'Enter') sendMessage()">
-        <button onclick="sendMessage()">전송</button>
-    </div>
-</div>
 
-<script src="chat.js"></script>
+    <!-- 인공지능 두뇌(chat.js) 연결 -->
+    <script src="chat.js?v=1"></script>
 </body>
 </html>
